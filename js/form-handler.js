@@ -176,19 +176,19 @@ window.FormHandler = {
             UIController.showProgressSection();
             UIController.clearProgressLogs();
             
-            // 创建注册步骤
+            // 创建信息生成步骤
             const steps = [
-                '准备注册信息',
-                '访问Outlook注册页面',
-                '填写注册表单',
-                '处理验证码',
-                '验证邮箱',
-                '完成注册'
+                '验证输入信息',
+                '生成用户名建议',
+                '创建安全密码',
+                '完善个人信息',
+                '配置注册策略',
+                '准备自动化脚本'
             ];
             UIController.createProgressSteps(steps);
             
-            // 开始注册流程
-            const result = await OutlookRegister.register(data);
+            // 开始信息生成流程
+            const result = await OutlookRegister.generateRegistrationInfo(data);
             
             if (result.success) {
                 // 注册成功
@@ -217,19 +217,33 @@ window.FormHandler = {
     handleRegisterSuccess(result) {
         Utils.logger.info('注册成功', result);
         
-        // 显示成功通知
+        // 显示信息生成完成通知
         UIController.showNotification(
-            '注册成功！',
-            `邮箱 ${result.email} 注册成功`,
+            '🎯 信息生成完成！',
+            `注册信息已生成完成！邮箱：${result.email}`,
             'success',
-            10000
+            8000
         );
         
-        // 显示成功结果
+        // 显示信息生成结果
+        const resultMessage = `
+            <div class="info-result-notice">
+                <p>🎯 <strong>注册信息生成完成</strong></p>
+                <p>您可以复制这些信息，然后使用生成的自动化脚本在官方网站注册。</p>
+                <p>或者直接前往 <a href="https://signup.live.com/signup" target="_blank">Outlook注册页面</a> 手动填写。</p>
+            </div>
+            <hr>
+            <div class="generated-info">
+                <p><strong>邮箱用户名：</strong>${result.email}</p>
+                <p><strong>登录密码：</strong>${result.password}</p>
+                <p><strong>生成时间：</strong>${new Date().toLocaleString()}</p>
+            </div>
+        `;
+            
         UIController.showResult(
             true,
-            '🎉 注册成功！',
-            `恭喜你！邮箱 ${result.email} 已成功注册。`,
+            '🎯 注册信息已生成！',
+            resultMessage,
             [
                 {
                     text: '复制邮箱',
@@ -242,9 +256,14 @@ window.FormHandler = {
                     onclick: `FormHandler.copyPassword('${result.password}')`
                 },
                 {
-                    text: '继续注册',
+                    text: '生成脚本',
+                    class: 'btn-info',
+                    onclick: 'FormHandler.showScriptOptions()'
+                },
+                {
+                    text: '官方注册',
                     class: 'btn-success',
-                    onclick: 'FormHandler.resetForNewRegistration()'
+                    onclick: 'window.open("https://signup.live.com/signup", "_blank")'
                 }
             ]
         );
@@ -765,6 +784,56 @@ window.FormHandler = {
         }
         
         this.updateFormData();
+    },
+
+    /**
+     * 显示脚本选项
+     */
+    showScriptOptions() {
+        UIController.closeModal(); // 关闭当前模态框
+        
+        setTimeout(() => {
+            const content = `
+                <div class="script-options">
+                    <h4>🤖 选择要生成的脚本类型</h4>
+                    <p>选择一种脚本类型，我们将为您生成可以直接使用的代码：</p>
+                    
+                    <div class="script-option-buttons">
+                        <button class="script-option-btn" onclick="AutomationScripts.generateScript('console')">
+                            <i class="fas fa-terminal"></i>
+                            <span>浏览器控制台脚本</span>
+                            <small>在注册页面按F12使用</small>
+                        </button>
+                        
+                        <button class="script-option-btn" onclick="AutomationScripts.generateScript('userscript')">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Tampermonkey脚本</span>
+                            <small>浏览器扩展自动运行</small>
+                        </button>
+                        
+                        <button class="script-option-btn" onclick="AutomationScripts.generateScript('bookmarklet')">
+                            <i class="fas fa-bookmark"></i>
+                            <span>书签工具</span>
+                            <small>保存为书签点击使用</small>
+                        </button>
+                        
+                        <button class="script-option-btn" onclick="AutomationScripts.generateScript('selenium')">
+                            <i class="fas fa-robot"></i>
+                            <span>Python脚本</span>
+                            <small>完全自动化注册</small>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            UIController.showModal('选择脚本类型', content, [
+                {
+                    text: '关闭',
+                    class: 'btn-secondary',
+                    onclick: () => UIController.closeModal()
+                }
+            ]);
+        }, 300);
     }
 };
 

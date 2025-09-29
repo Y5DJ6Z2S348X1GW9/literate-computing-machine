@@ -149,9 +149,27 @@ window.OutlookRegisterApp = {
         // 验证模块
         Validation.initFormValidation(document.getElementById('register-form'));
         
+        // 初始化自动填充模块
+        if (window.AutoFill) {
+            AutoFill.init();
+        }
+        
+        // 初始化自动化脚本生成器
+        if (window.AutomationScripts) {
+            AutomationScripts.init();
+        }
+        
+        // 初始化真实注册指导模块
+        if (window.RealRegisterGuide) {
+            RealRegisterGuide.addHelpButtons();
+        }
+        
         // UI控制器已在其自身模块中初始化
         
         // 表单处理器已在其自身模块中初始化
+        
+        // 初始化工具横幅
+        this.initToolBanner();
         
         Utils.logger.info('所有模块初始化完成');
     },
@@ -663,6 +681,43 @@ window.OutlookRegisterApp = {
      */
     saveConfiguration() {
         Utils.storage.set('outlook_register_config', this.config);
+    },
+
+    /**
+     * 初始化工具横幅
+     */
+    initToolBanner() {
+        const toolBanner = document.querySelector('.tool-banner');
+        const closeButton = document.getElementById('tool-banner-close');
+        
+        if (toolBanner && closeButton) {
+            closeButton.addEventListener('click', () => {
+                toolBanner.classList.add('hidden');
+                
+                // 保存用户关闭状态
+                Utils.storage.set('tool_banner_closed', true);
+                
+                Utils.logger.info('工具横幅已关闭');
+            });
+            
+            // 检查用户是否之前关闭过横幅
+            const wasClosed = Utils.storage.get('tool_banner_closed', false);
+            if (wasClosed) {
+                toolBanner.classList.add('hidden');
+            } else {
+                // 添加脉冲动画吸引注意
+                setTimeout(() => {
+                    toolBanner.classList.add('pulse');
+                }, 3000);
+                
+                // 15秒后移除脉冲动画
+                setTimeout(() => {
+                    toolBanner.classList.remove('pulse');
+                }, 18000);
+            }
+        }
+        
+        Utils.logger.info('工具横幅初始化完成');
     },
 
     /**

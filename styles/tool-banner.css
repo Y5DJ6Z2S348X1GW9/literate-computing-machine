@@ -1,0 +1,198 @@
+/* 实用工具横幅样式 */
+
+.tool-banner {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 2px solid #28a745;
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    animation: slideDown 0.5s ease-out;
+}
+
+.tool-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shine 3s infinite;
+}
+
+.tool-banner-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+}
+
+.tool-icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-size-lg);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.tool-text {
+    flex: 1;
+}
+
+.tool-text h4 {
+    margin: 0 0 var(--spacing-sm) 0;
+    color: #155724;
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+.tool-text p {
+    margin: 0 0 var(--spacing-xs) 0;
+    color: #155724;
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+}
+
+.tool-text p:last-child {
+    margin-bottom: 0;
+}
+
+.tool-close {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    width: 30px;
+    height: 30px;
+    background: rgba(21, 87, 36, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: #155724;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    font-size: var(--font-size-sm);
+}
+
+.tool-close:hover {
+    background: rgba(21, 87, 36, 0.2);
+    transform: scale(1.1);
+}
+
+/* 隐藏状态 */
+.tool-banner.hidden {
+    max-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all var(--transition-normal);
+}
+
+/* 动画效果 */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 脉冲提示动画 */
+.tool-banner.pulse {
+    animation: toolPulse 2s ease-in-out infinite;
+}
+
+@keyframes toolPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: var(--shadow-md);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .tool-banner-content {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-sm);
+    }
+    
+    .tool-icon {
+        width: 40px;
+        height: 40px;
+        font-size: var(--font-size-md);
+    }
+    
+    .tool-text h4 {
+        font-size: var(--font-size-sm);
+    }
+    
+    .tool-text p {
+        font-size: var(--font-size-xs);
+    }
+    
+    .tool-close {
+        position: static;
+        margin-top: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .tool-banner-content {
+        padding: var(--spacing-md);
+    }
+    
+    .tool-text h4 {
+        font-size: var(--font-size-xs);
+    }
+    
+    .tool-text p {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+}
+
+/* 图标动画 */
+.tool-icon i {
+    animation: iconSpin 3s linear infinite;
+}
+
+@keyframes iconSpin {
+    0%, 90%, 100% {
+        transform: rotate(0deg);
+    }
+    45% {
+        transform: rotate(15deg);
+    }
+    55% {
+        transform: rotate(-15deg);
+    }
+}

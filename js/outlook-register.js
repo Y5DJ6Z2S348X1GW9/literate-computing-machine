@@ -1,6 +1,14 @@
 /**
- * Outlook注册核心模块 - 实现智能注册功能
- * 这是整个应用的核心功能模块，负责实际的注册流程
+ * Outlook注册信息生成器 - 智能生成注册所需信息
+ * 
+ * 这个模块负责生成完整的注册信息，包括：
+ * - 智能用户名生成
+ * - 安全密码创建  
+ * - 个人信息填充
+ * - 注册策略配置
+ * - 自动化脚本准备
+ * 
+ * 生成的信息可用于手动注册或配合自动化脚本使用
  */
 
 window.OutlookRegister = {
@@ -53,34 +61,42 @@ window.OutlookRegister = {
     },
 
     /**
-     * 主要注册方法
-     * @param {Object} userData - 用户注册数据
-     * @returns {Promise<Object>} 注册结果
+     * 主要信息生成方法
+     * @param {Object} userData - 用户数据
+     * @returns {Promise<Object>} 生成结果
      */
-    async register(userData) {
+    async generateRegistrationInfo(userData) {
         if (this.isRegistering) {
-            throw new Error('注册正在进行中，请勿重复操作');
+            throw new Error('信息生成正在进行中，请稍等');
         }
 
         this.isRegistering = true;
         
         try {
-            Utils.logger.info('开始Outlook注册流程', { 
+            // 显示生成开始提示
+            UIController.showNotification(
+                '🎯 开始生成',
+                '正在为您生成完整的注册信息...',
+                'info',
+                3000
+            );
+            
+            Utils.logger.info('开始生成Outlook注册信息', { 
                 username: userData.username,
-                strategy: userData.strategy || 'smart' 
+                strategy: userData.strategy || 'smart'
             });
 
-            // 初始化注册会话
-            this.currentSession = this.createSession(userData);
+            // 初始化生成会话
+            this.currentSession = this.createGenerationSession(userData);
             
-            // 执行注册流程
-            const result = await this.executeRegistrationFlow(this.currentSession);
+            // 执行信息生成流程
+            const result = await this.executeGenerationFlow(this.currentSession);
             
-            Utils.logger.info('注册流程完成', result);
+            Utils.logger.info('注册信息生成完成', result);
             return result;
             
         } catch (error) {
-            Utils.logger.error('注册流程出错', error);
+            Utils.logger.error('信息生成出错', error);
             throw error;
         } finally {
             this.isRegistering = false;
@@ -89,11 +105,11 @@ window.OutlookRegister = {
     },
 
     /**
-     * 创建注册会话
+     * 创建信息生成会话
      * @param {Object} userData - 用户数据
-     * @returns {Object} 注册会话对象
+     * @returns {Object} 生成会话对象
      */
-    createSession(userData) {
+    createGenerationSession(userData) {
         const strategy = this.strategies[userData.strategy] || this.strategies.smart;
         
         const session = {
@@ -125,18 +141,18 @@ window.OutlookRegister = {
     },
 
     /**
-     * 执行注册流程
-     * @param {Object} session - 注册会话
-     * @returns {Promise<Object>} 注册结果
+     * 执行信息生成流程
+     * @param {Object} session - 生成会话
+     * @returns {Promise<Object>} 生成结果
      */
-    async executeRegistrationFlow(session) {
+    async executeGenerationFlow(session) {
         const steps = [
-            { name: '准备注册信息', handler: this.prepareRegistration },
-            { name: '访问Outlook注册页面', handler: this.accessRegistrationPage },
-            { name: '填写注册表单', handler: this.fillRegistrationForm },
-            { name: '处理验证码', handler: this.handleCaptcha },
-            { name: '验证邮箱', handler: this.verifyEmail },
-            { name: '完成注册', handler: this.completeRegistration }
+            { name: '验证输入信息', handler: this.validateInputData },
+            { name: '生成用户名建议', handler: this.generateUsernameOptions },
+            { name: '创建安全密码', handler: this.generateSecurePassword },
+            { name: '完善个人信息', handler: this.completePersonalInfo },
+            { name: '配置注册策略', handler: this.configureStrategy },
+            { name: '准备自动化脚本', handler: this.prepareAutomationScripts }
         ];
 
         try {
@@ -164,15 +180,21 @@ window.OutlookRegister = {
                 }
             }
 
-            // 注册成功
+            // 信息生成完成
             return {
                 success: true,
                 email: session.email,
                 password: session.userData.password,
+                firstName: session.userData.firstName,
+                lastName: session.userData.lastName,
+                country: session.userData.country,
+                birthday: session.userData.birthday,
                 timestamp: Date.now(),
                 sessionId: session.id,
                 strategy: session.strategy.name,
-                duration: Date.now() - session.startTime
+                duration: Date.now() - session.startTime,
+                isGenerated: true,
+                note: '注册信息已成功生成，可用于手动注册或自动化脚本'
             };
 
         } catch (error) {
