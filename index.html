@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outlook邮箱注册助手 - 高成功率注册工具</title>
+    
+    <!-- CSS模块 -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/form.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    
+    <!-- 图标和字体 -->
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 加载动画 -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>正在初始化注册助手...</p>
+            </div>
+        </div>
+
+        <!-- 主容器 -->
+        <div class="container">
+            <!-- 头部导航 -->
+            <header class="header">
+                <div class="logo-container">
+                    <img src="img/logo.svg" alt="Outlook注册助手" class="logo">
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-tab="register">智能注册</button>
+                    <button class="nav-btn" data-tab="batch">批量注册</button>
+                    <button class="nav-btn" data-tab="history">注册历史</button>
+                    <button class="nav-btn" data-tab="settings">设置</button>
+                </nav>
+            </header>
+
+            <!-- 主要内容区域 -->
+            <main class="main-content">
+                <!-- 智能注册页面 -->
+                <section id="register-tab" class="tab-content active">
+                    <div class="register-section">
+                        <div class="section-header">
+                            <h1>智能Outlook邮箱注册</h1>
+                            <p>采用多重策略确保注册成功，AI辅助填写，自动绕过检测</p>
+                        </div>
+
+                        <!-- 注册表单 -->
+                        <div class="register-form-container">
+                            <form id="register-form" class="register-form">
+                                <!-- 基础信息 -->
+                                <div class="form-group">
+                                    <label for="desired-username">期望用户名</label>
+                                    <div class="input-group">
+                                        <input type="text" id="desired-username" name="username" placeholder="输入期望的邮箱用户名">
+                                        <button type="button" class="generate-btn" id="generate-username">
+                                            <i class="fas fa-magic"></i> 智能生成
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password">密码</label>
+                                    <div class="input-group">
+                                        <input type="password" id="password" name="password" placeholder="输入安全密码">
+                                        <button type="button" class="generate-btn" id="generate-password">
+                                            <i class="fas fa-key"></i> 生成密码
+                                        </button>
+                                        <button type="button" class="toggle-visibility" id="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 个人信息 -->
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label for="first-name">名字</label>
+                                        <input type="text" id="first-name" name="firstName" placeholder="名字">
+                                    </div>
+                                    <div class="form-group half">
+                                        <label for="last-name">姓氏</label>
+                                        <input type="text" id="last-name" name="lastName" placeholder="姓氏">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label for="country">国家/地区</label>
+                                        <select id="country" name="country">
+                                            <option value="CN">中国</option>
+                                            <option value="US">美国</option>
+                                            <option value="UK">英国</option>
+                                            <option value="CA">加拿大</option>
+                                            <option value="AU">澳大利亚</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group half">
+                                        <label for="birthday">生日</label>
+                                        <input type="date" id="birthday" name="birthday">
+                                    </div>
+                                </div>
+
+                                <!-- 高级选项 -->
+                                <div class="advanced-options">
+                                    <button type="button" class="toggle-advanced" id="toggle-advanced">
+                                        <i class="fas fa-cog"></i> 高级选项
+                                        <i class="fas fa-chevron-down arrow"></i>
+                                    </button>
+                                    
+                                    <div class="advanced-content" id="advanced-content">
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="use-proxy" name="useProxy">
+                                                <span class="checkmark"></span>
+                                                使用代理注册
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="auto-verify" name="autoVerify" checked>
+                                                <span class="checkmark"></span>
+                                                自动验证邮箱
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="bypass-detection" name="bypassDetection" checked>
+                                                <span class="checkmark"></span>
+                                                智能绕过机器人检测
+                                            </label>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="register-strategy">注册策略</label>
+                                            <select id="register-strategy" name="strategy">
+                                                <option value="smart">智能模式（推荐）</option>
+                                                <option value="stealth">隐身模式</option>
+                                                <option value="fast">快速模式</option>
+                                                <option value="safe">安全模式</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 提交按钮 -->
+                                <div class="submit-section">
+                                    <button type="submit" class="register-btn" id="register-btn">
+                                        <i class="fas fa-rocket"></i>
+                                        <span>开始注册</span>
+                                        <div class="btn-loader" id="btn-loader"></div>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- 注册进度 -->
+                        <div class="progress-section" id="progress-section">
+                            <div class="progress-header">
+                                <h3>注册进度</h3>
+                                <button class="minimize-btn" id="minimize-progress">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                            <div class="progress-content" id="progress-content">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-fill"></div>
+                                </div>
+                                <div class="progress-steps" id="progress-steps">
+                                    <!-- 动态生成步骤 -->
+                                </div>
+                                <div class="progress-logs" id="progress-logs">
+                                    <!-- 实时日志 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 结果显示 -->
+                        <div class="result-section" id="result-section">
+                            <!-- 成功/失败结果 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 批量注册页面 -->
+                <section id="batch-tab" class="tab-content">
+                    <div class="batch-section">
+                        <div class="section-header">
+                            <h1>批量注册</h1>
+                            <p>一次性注册多个Outlook邮箱，提高效率</p>
+                        </div>
+                        
+                        <div class="batch-controls">
+                            <div class="form-group">
+                                <label for="batch-count">注册数量</label>
+                                <input type="number" id="batch-count" min="1" max="20" value="5">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="batch-prefix">用户名前缀</label>
+                                <input type="text" id="batch-prefix" placeholder="例如: myemail">
+                            </div>
+                            
+                            <button class="batch-start-btn" id="batch-start-btn">
+                                <i class="fas fa-play"></i> 开始批量注册
+                            </button>
+                        </div>
+                        
+                        <div class="batch-results" id="batch-results">
+                            <!-- 批量注册结果 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 注册历史页面 -->
+                <section id="history-tab" class="tab-content">
+                    <div class="history-section">
+                        <div class="section-header">
+                            <h1>注册历史</h1>
+                            <p>查看所有注册记录和统计信息</p>
+                        </div>
+                        
+                        <div class="history-stats">
+                            <div class="stat-card">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="success-count">0</span>
+                                    <span class="stat-label">成功注册</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-times-circle"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="failed-count">0</span>
+                                    <span class="stat-label">注册失败</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-percentage"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="success-rate">0%</span>
+                                    <span class="stat-label">成功率</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="history-list" id="history-list">
+                            <!-- 历史记录列表 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 设置页面 -->
+                <section id="settings-tab" class="tab-content">
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h1>设置</h1>
+                            <p>配置注册参数和偏好</p>
+                        </div>
+                        
+                        <div class="settings-content">
+                            <div class="settings-group">
+                                <h3>代理设置</h3>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="enable-proxy">
+                                        <span class="checkmark"></span>
+                                        启用代理
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label for="proxy-url">代理地址</label>
+                                    <input type="text" id="proxy-url" placeholder="http://proxy.example.com:8080">
+                                </div>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3>注册偏好</h3>
+                                <div class="form-group">
+                                    <label for="default-strategy">默认策略</label>
+                                    <select id="default-strategy">
+                                        <option value="smart">智能模式</option>
+                                        <option value="stealth">隐身模式</option>
+                                        <option value="fast">快速模式</option>
+                                        <option value="safe">安全模式</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-actions">
+                                <button class="save-settings-btn" id="save-settings">
+                                    <i class="fas fa-save"></i> 保存设置
+                                </button>
+                                <button class="reset-settings-btn" id="reset-settings">
+                                    <i class="fas fa-undo"></i> 重置设置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- 通知系统 -->
+        <div id="notification-container" class="notification-container">
+            <!-- 动态通知 -->
+        </div>
+
+        <!-- 模态框 -->
+        <div id="modal-overlay" class="modal-overlay">
+            <div class="modal" id="main-modal">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="modal-title"></h3>
+                    <button class="modal-close" id="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- 模态框内容 -->
+                </div>
+                <div class="modal-footer" id="modal-footer">
+                    <!-- 模态框按钮 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript模块 -->
+    <script src="js/utils.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ui-controller.js"></script>
+    <script src="js/form-handler.js"></script>
+    <script src="js/outlook-register.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
